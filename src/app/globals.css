@@ -6,7 +6,7 @@
 @import url("./base.css");
 
 :root {
-  --font-outlier: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
 }
 
 /* Header */
