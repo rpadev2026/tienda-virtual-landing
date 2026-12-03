@@ -57,7 +57,7 @@ export default function LandingPage() {
                 <a href={`${APP_URL}/crear-tienda`} className="btn btn--ink">
                   Crear mi tienda gratis
                 </a>
-                <a href={APP_URL} className="btn btn--outline">
+                <a href={`${APP_URL}/?tenant=casa-vera`} className="btn btn--outline">
                   Ver tienda demo
                 </a>
               </div>
