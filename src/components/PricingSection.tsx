@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
 
 interface PlanDef {
   id: "starter" | "pro" | "boutique";
@@ -63,15 +63,15 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
   const [annual, setAnnual] = useState(false);
 
   return (
-    <section id="planes" className="section section-alt">
+    <section id="planes" className="section section-board">
       <div className="container">
-        <div className="section-head">
-          <span className="pill">Precios transparentes en CLP</span>
-          <h2>Elige el plan que acompaña tu crecimiento</h2>
-          <p>
-            Todos los planes incluyen <strong>14 días de prueba gratis</strong> y{" "}
-            <strong>0% comisión por tus ventas</strong>.
-          </p>
+        <div className="section-head section-head-split">
+          <div>
+            <h2>Precios transparentes en pesos chilenos</h2>
+            <p className="lead">
+              Todos los planes incluyen 14 días de prueba gratis y 0% comisión por tus ventas.
+            </p>
+          </div>
 
           <div className="billing-toggle" role="group" aria-label="Frecuencia de pago">
             <button
@@ -97,24 +97,25 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
             return (
               <article
                 key={plan.id}
-                className={`plan-card ${plan.popular ? "plan-card-popular" : ""}`}
+                className={`plan-card stock ${plan.popular ? "plan-card-popular" : ""}`}
               >
-                {plan.popular ? <span className="popular-badge">Más popular</span> : null}
-
-                <div>
-                  <h3>{plan.name}</h3>
+                <div className="plan-top">
+                  <div className="plan-title-row">
+                    <h3>{plan.name}</h3>
+                    {plan.popular ? <span className="popular-stamp">Más popular</span> : null}
+                  </div>
                   <p className="plan-tagline">{plan.tagline}</p>
                 </div>
 
                 <div className="plan-price">
-                  <strong className="tabular-nums">{formatClp(price)}</strong>
-                  <span>/ mes</span>
+                  <strong className="fig">{formatClp(price)}</strong>
+                  <span>CLP / mes</span>
                 </div>
 
                 <ul className="plan-features">
                   {plan.features.map((feat) => (
                     <li key={feat}>
-                      <CheckCircle2 size={17} aria-hidden="true" className="feat-icon" />
+                      <Check size={16} aria-hidden="true" className="feat-icon" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -122,7 +123,7 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
 
                 <a
                   href={`${appUrl}/crear-tienda`}
-                  className={`btn ${plan.popular ? "btn-primary" : "btn-outline"} btn-full`}
+                  className={`btn ${plan.popular ? "btn--ink" : "btn--outline"} btn-full`}
                 >
                   Comenzar 14 días gratis
                 </a>

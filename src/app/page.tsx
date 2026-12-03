@@ -1,5 +1,5 @@
+import Link from "next/link";
 import {
-  ArrowRight,
   Check,
   CreditCard,
   FileSpreadsheet,
@@ -21,7 +21,7 @@ export default function LandingPage() {
     <>
       <header className="site-header">
         <div className="container header-inner">
-          <a href="#" aria-label="Tienda Virtual inicio">
+          <a href="#" aria-label="Tienda Virtual inicio" className="brand-link">
             <BrandLogo />
           </a>
 
@@ -33,10 +33,10 @@ export default function LandingPage() {
           </nav>
 
           <div className="header-actions">
-            <a href={`${APP_URL}/ingresar`} className="btn btn-outline">
+            <Link href="/ingresar" className="btn btn--outline">
               Ingresar
-            </a>
-            <a href={`${APP_URL}/crear-tienda`} className="btn btn-primary">
+            </Link>
+            <a href={`${APP_URL}/crear-tienda`} className="btn btn--ink">
               Crear tienda gratis
             </a>
           </div>
@@ -44,222 +44,225 @@ export default function LandingPage() {
       </header>
 
       <main>
-        {/* Hero */}
-        <section className="hero">
+        {/* Hero: Settled on Coral felt desk */}
+        <section className="hero desk">
           <div className="container hero-grid">
-            <div>
-              <span className="hero-badge">
-                0% comisión por venta · 14 días de prueba gratis
-              </span>
-              <h1>Crea tu tienda virtual en Chile y vende sin comisiones</h1>
-              <p className="hero-sub">
-                Conecta tu propia cuenta de Flow o Mercado Pago, configura tarifas de despacho por comuna y administra tu catálogo con stock protegido por talla desde un solo panel.
+            <div className="hero-copy">
+              <h1>Tu tienda online en Chile, sin comisiones</h1>
+              <p className="lead hero-sub">
+                Conecta Flow o Mercado Pago, configura despachos por comuna y vende hoy.
               </p>
 
               <div className="hero-ctas">
-                <a href={`${APP_URL}/crear-tienda`} className="btn btn-emerald">
-                  <span>Crear mi tienda gratis</span>
-                  <ArrowRight size={18} aria-hidden="true" />
+                <a href={`${APP_URL}/crear-tienda`} className="btn btn--ink">
+                  Crear mi tienda gratis
                 </a>
-                <a href={APP_URL} className="btn btn-ghost-light">
-                  Ver tienda demo en vivo
+                <a href={APP_URL} className="btn btn--outline">
+                  Ver tienda demo
                 </a>
               </div>
 
-              <div className="hero-trust">
-                <span>
-                  <Check size={16} aria-hidden="true" color="#34d399" />
-                  Sin tarjeta de crédito
-                </span>
-                <span>
-                  <Check size={16} aria-hidden="true" color="#34d399" />
-                  Webpay, Flow y Mercado Pago
-                </span>
-                <span>
-                  <Check size={16} aria-hidden="true" color="#34d399" />
-                  Lista en minutos
-                </span>
-              </div>
+              <ul className="hero-trust">
+                <li>
+                  <Check size={16} aria-hidden="true" className="trust-check" />
+                  <span>Sin tarjeta de crédito</span>
+                </li>
+                <li>
+                  <Check size={16} aria-hidden="true" className="trust-check" />
+                  <span>Webpay, Flow y Mercado Pago</span>
+                </li>
+                <li>
+                  <Check size={16} aria-hidden="true" className="trust-check" />
+                  <span>Lista en minutos</span>
+                </li>
+              </ul>
             </div>
 
-            <div className="hero-mockup" aria-hidden="true">
-              <div className="mockup-bar">
-                <span>tutienda.cl/admin</span>
-                <span style={{ color: "#34d399", fontWeight: 600 }}>En línea</span>
-              </div>
-              <div className="mockup-cards">
-                <div className="mockup-stat">
-                  <span>Comisión plataforma</span>
-                  <strong style={{ color: "#059669" }}>0%</strong>
+            <div
+              className="hero-slot"
+              data-slot="hero"
+              data-kind="product"
+              data-alt="Panel de administración de Tienda Virtual con liquidación directa, medios de pago en Chile y despacho por comuna"
+            >
+              <div className="sheet stock" aria-hidden="true">
+                <div className="sheet-head">
+                  <div>
+                    <span className="sheet-kicker">Liquidación directa</span>
+                    <strong className="sheet-domain">tutienda.cl</strong>
+                  </div>
+                  <span className="coral-stamp">0% comisión</span>
                 </div>
-                <div className="mockup-stat">
-                  <span>Medios de pago</span>
-                  <strong>Flow · MP</strong>
+
+                <div className="sheet-figure-row">
+                  <span className="sheet-figure-label">Comisión plataforma</span>
+                  <strong className="sheet-figure fig">0%</strong>
                 </div>
-              </div>
-              <div className="mockup-banner">
-                <div>
-                  <div style={{ fontSize: "0.78rem", opacity: 0.85 }}>Panel unificado</div>
-                  <strong style={{ fontSize: "1.05rem" }}>
-                    Pedidos, stock, cupones y portada
-                  </strong>
-                </div>
-                <span
-                  style={{
-                    background: "rgba(255,255,255,0.2)",
-                    padding: "6px 12px",
-                    borderRadius: 999,
-                    fontSize: "0.8rem",
-                    fontWeight: 700,
-                  }}
-                >
-                  Chile
-                </span>
+
+                <dl className="sheet-ledger">
+                  <div className="sheet-row">
+                    <dt>Pasarelas</dt>
+                    <dd>Flow.cl (Webpay, Servipag, Mach) y Mercado Pago</dd>
+                  </div>
+                  <div className="sheet-row">
+                    <dt>Despacho</dt>
+                    <dd>Tarifas por comuna y retiro en tienda</dd>
+                  </div>
+                  <div className="sheet-row">
+                    <dt>Inventario</dt>
+                    <dd>Reserva transaccional por talla en checkout</dd>
+                  </div>
+                  <div className="sheet-row">
+                    <dt>Panel unificado</dt>
+                    <dd>Pedidos, stock, cupones y portada editable</dd>
+                  </div>
+                </dl>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Cómo funciona */}
-        <section id="como-funciona" className="section section-alt">
+        {/* Cómo funciona: numbered sequence, no cards */}
+        <section id="como-funciona" className="section">
           <div className="container">
             <div className="section-head">
-              <span className="pill">Así de rápido</span>
-              <h2>Tu tienda online funcionando en 3 pasos</h2>
-              <p>Diseñado para emprendedores y marcas que quieren vender hoy mismo.</p>
+              <h2>Tu tienda funcionando en 3 pasos</h2>
+              <p className="lead">
+                Diseñado para emprendedores y marcas que quieren vender hoy mismo.
+              </p>
             </div>
 
-            <div className="steps-grid">
-              <article className="step-card">
-                <span className="step-num">1</span>
+            <ol className="steps-list">
+              <li className="step-row">
                 <h3>Elige tu nombre y subdominio</h3>
                 <p>
                   Completa el registro en segundos, selecciona tu paleta de colores inicial y accede de inmediato a tu tienda y panel.
                 </p>
-              </article>
+              </li>
 
-              <article className="step-card">
-                <span className="step-num">2</span>
+              <li className="step-row">
                 <h3>Sube tus prendas y precios</h3>
                 <p>
                   Publica manualmente o carga tu catálogo por Excel con tallas, fotos, categorías, colecciones y tarifas por comuna.
                 </p>
-              </article>
+              </li>
 
-              <article className="step-card">
-                <span className="step-num">3</span>
+              <li className="step-row">
                 <h3>Conecta tu pasarela y vende</h3>
                 <p>
                   Ingresa tus llaves de Flow.cl o Mercado Pago y recibe el 100% de tus ventas directo en tu cuenta, sin comisiones extras.
                 </p>
-              </article>
-            </div>
+              </li>
+            </ol>
           </div>
         </section>
 
-        {/* Características */}
-        <section id="caracteristicas" className="section">
+        {/* Características: ruled 2-column specification list */}
+        <section id="caracteristicas" className="section section-paper-2">
           <div className="container">
             <div className="section-head">
-              <span className="pill">Hecho para Chile</span>
-              <h2>Todo lo que necesitas para vender con confianza</h2>
-              <p>Herramientas reales pensadas para la operación diaria de una tienda moderna.</p>
+              <h2>Herramientas reales para vender en Chile</h2>
+              <p className="lead">
+                Todo lo que necesitas para operar tu catálogo, pagos y despachos cada día.
+              </p>
             </div>
 
-            <div className="features-grid">
-              <article className="feature-card">
-                <span className="feature-icon">
-                  <CreditCard size={20} aria-hidden="true" />
-                </span>
-                <h3>Pagos locales sin intermediarios</h3>
-                <p>
+            <dl className="features-rows">
+              <div className="feature-row">
+                <dt>
+                  <CreditCard size={20} aria-hidden="true" className="feature-icon" />
+                  <span>Pagos locales sin intermediarios</span>
+                </dt>
+                <dd>
                   Compatible con Flow.cl (Webpay, Servipag, Mach) y Mercado Pago Checkout Pro usando tus propias credenciales cifradas.
-                </p>
-              </article>
+                </dd>
+              </div>
 
-              <article className="feature-card">
-                <span className="feature-icon">
-                  <Truck size={20} aria-hidden="true" />
-                </span>
-                <h3>Despachos por comuna y retiro</h3>
-                <p>
+              <div className="feature-row">
+                <dt>
+                  <Truck size={20} aria-hidden="true" className="feature-icon" />
+                  <span>Despachos por comuna y retiro</span>
+                </dt>
+                <dd>
                   Configura retiro en tienda gratuito, tarifas por región o comuna en Chile y envío gratis sobre cierto monto.
-                </p>
-              </article>
+                </dd>
+              </div>
 
-              <article className="feature-card">
-                <span className="feature-icon">
-                  <ShieldCheck size={20} aria-hidden="true" />
-                </span>
-                <h3>Stock protegido por talla</h3>
-                <p>
+              <div className="feature-row">
+                <dt>
+                  <ShieldCheck size={20} aria-hidden="true" className="feature-icon" />
+                  <span>Stock protegido por talla</span>
+                </dt>
+                <dd>
                   Reserva transaccional en checkout para evitar sobreventa cuando dos clientas compran la última unidad al mismo tiempo.
-                </p>
-              </article>
+                </dd>
+              </div>
 
-              <article className="feature-card">
-                <span className="feature-icon">
-                  <Palette size={20} aria-hidden="true" />
-                </span>
-                <h3>Diseño 100% administrable</h3>
-                <p>
+              <div className="feature-row">
+                <dt>
+                  <Palette size={20} aria-hidden="true" className="feature-icon" />
+                  <span>Diseño 100% administrable</span>
+                </dt>
+                <dd>
                   Edita logo, favicon, paleta de colores, portada, menús desplegables, pie de página y secciones destacadas sin código.
-                </p>
-              </article>
+                </dd>
+              </div>
 
-              <article className="feature-card">
-                <span className="feature-icon">
-                  <FileSpreadsheet size={20} aria-hidden="true" />
-                </span>
-                <h3>Excel, cupones y newsletter</h3>
-                <p>
+              <div className="feature-row">
+                <dt>
+                  <FileSpreadsheet size={20} aria-hidden="true" className="feature-icon" />
+                  <span>Excel, cupones y newsletter</span>
+                </dt>
+                <dd>
                   Exporta tus productos, crea cupones de primera compra o campañas de ofertas y envía novedades a tus suscriptores.
-                </p>
-              </article>
+                </dd>
+              </div>
 
-              <article className="feature-card">
-                <span className="feature-icon">
-                  <Globe size={20} aria-hidden="true" />
-                </span>
-                <h3>Dominio propio `.cl` o `.com`</h3>
-                <p>
+              <div className="feature-row">
+                <dt>
+                  <Globe size={20} aria-hidden="true" className="feature-icon" />
+                  <span>Dominio propio .cl o .com</span>
+                </dt>
+                <dd>
                   Empieza con tu subdominio y conecta tu dominio personalizado directamente desde el panel cuando pases a Pro.
-                </p>
-              </article>
-            </div>
+                </dd>
+              </div>
+            </dl>
           </div>
         </section>
 
         <PricingSection appUrl={APP_URL} />
 
         <FaqSection />
-
-        {/* CTA final */}
-        <section className="cta-band">
-          <div className="container">
-            <h2>Lleva tu marca al siguiente nivel hoy</h2>
-            <p>
-              Prueba la plataforma gratis durante 14 días, sube tus primeras prendas y vende sin pagar comisiones por transacción.
-            </p>
-            <a href={`${APP_URL}/crear-tienda`} className="btn btn-emerald">
-              <span>Crear mi tienda gratis ahora</span>
-              <ArrowRight size={18} aria-hidden="true" />
-            </a>
-          </div>
-        </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <BrandLogo dark />
-          <div className="footer-links">
-            <a href="#como-funciona">Cómo funciona</a>
-            <a href="#caracteristicas">Características</a>
-            <a href="#planes">Planes</a>
-            <a href={`${APP_URL}/ingresar`}>Ingresar</a>
-            <a href={`${APP_URL}/crear-tienda`}>Crear tienda</a>
+      {/* Statement Footer */}
+      <footer className="site-footer section-board">
+        <div className="container">
+          <div className="footer-statement">
+            <div>
+              <h2>Lleva tu marca al siguiente nivel hoy</h2>
+              <p className="lead">
+                Prueba la plataforma gratis durante 14 días, sube tus primeras prendas y vende sin pagar comisiones por transacción.
+              </p>
+            </div>
+            <a href={`${APP_URL}/crear-tienda`} className="btn btn--card">
+              Crear mi tienda gratis
+            </a>
           </div>
-          <span>© {new Date().getFullYear()} Tienda Virtual · Chile</span>
+
+          <div className="footer-inner">
+            <BrandLogo dark />
+            <nav className="footer-links" aria-label="Enlaces del pie de página">
+              <a href="#como-funciona">Cómo funciona</a>
+              <a href="#caracteristicas">Características</a>
+              <a href="#planes">Planes</a>
+              <Link href="/ingresar">Ingresar</Link>
+              <a href={`${APP_URL}/crear-tienda`}>Crear tienda</a>
+            </nav>
+            <span className="footer-legal">
+              © {new Date().getFullYear()} Tienda Virtual, Chile
+            </span>
+          </div>
         </div>
       </footer>
     </>

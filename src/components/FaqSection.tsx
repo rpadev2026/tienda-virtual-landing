@@ -31,10 +31,12 @@ export function FaqSection() {
 
   return (
     <section id="faq" className="section">
-      <div className="container container-narrow">
+      <div className="container faq-layout">
         <div className="section-head">
-          <span className="pill">Preguntas frecuentes</span>
           <h2>Resolvemos tus dudas antes de partir</h2>
+          <p className="lead">
+            Respuestas directas sobre comisiones, dominios y despachos en Chile.
+          </p>
         </div>
 
         <div className="faq-list">
