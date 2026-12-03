@@ -5,13 +5,13 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { LoginFormClient } from "@/components/LoginFormClient";
 
 const APP_URL = (
-  process.env.NEXT_PUBLIC_APP_URL ?? "https://tiendavirtual-rho.vercel.app"
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://casa-vera.patiopyme.cl"
 ).replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Ingresar a tu tienda · Tienda Virtual",
+  title: "Ingresar a tu tienda · PatioPyme",
   description:
-    "Inicia sesión como dueño o integrante del equipo para administrar tu tienda en Tienda Virtual.",
+    "Inicia sesión como dueño o integrante del equipo para administrar tu tienda en PatioPyme.",
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ export default async function IngresarPage({
     <div className="login-page desk">
       <header className="site-header">
         <div className="container header-inner">
-          <Link href="/" aria-label="Tienda Virtual inicio" className="brand-link">
+          <Link href="/" aria-label="PatioPyme inicio" className="brand-link">
             <BrandLogo />
           </Link>
 

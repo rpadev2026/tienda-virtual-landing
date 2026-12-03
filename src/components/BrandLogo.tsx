@@ -15,33 +15,28 @@ export function BrandLogo({ dark = false }: { dark?: boolean }) {
         <rect
           width="36"
           height="36"
-          rx="8"
+          rx="9"
           className={dark ? "brand-mark-bg-dark" : "brand-mark-bg"}
         />
         <path
-          d="M11.5 14.5C11.5 11.4624 13.9624 9 17 9H19C22.0376 9 24.5 11.4624 24.5 14.5V15H11.5V14.5Z"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
+          d="M9 13.5C9 10.4624 11.4624 8 14.5 8H21.5C24.5376 8 27 10.4624 27 13.5V15H9V13.5Z"
+          fill="#DF7857"
         />
         <path
-          d="M9.5 15.5C9.5 14.3954 10.3954 13.5 11.5 13.5H24.5C25.6046 13.5 26.5 14.3954 26.5 15.5L25.2 24.8C25.0604 25.8004 24.2054 26.5 23.1955 26.5H12.8045C11.7946 26.5 10.9396 25.8004 10.8 24.8L9.5 15.5Z"
-          fill="currentColor"
-          fillOpacity="0.14"
+          d="M10.5 15H25.5V25C25.5 26.3807 24.3807 27.5 23 27.5H13C11.6193 27.5 10.5 26.3807 10.5 25V15Z"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinejoin="round"
         />
         <path
-          d="M15 19.5L17.2 21.7L21.5 17.5"
+          d="M15.5 27.5V21C15.5 19.6193 16.6193 18.5 18 18.5C19.3807 18.5 20.5 19.6193 20.5 21V27.5"
           className="brand-mark-check"
-          strokeWidth="2.2"
+          strokeWidth="2"
           strokeLinecap="round"
-          strokeLinejoin="round"
         />
       </svg>
       <span className={`brand-wordmark ${dark ? "brand-wordmark-dark" : ""}`}>
-        Tienda<span>Virtual</span>
+        Patio<span>Pyme</span>
       </span>
     </span>
   );

@@ -3,9 +3,9 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Tienda Virtual · Crea tu tienda online en Chile con 0% comisión",
+  title: "PatioPyme · Tu propia tienda online en Chile con 0% comisión",
   description:
-    "Lanza tu tienda online en minutos con pagos locales (Flow, Webpay, Mercado Pago), despacho por comuna en Chile y 0% comisión por venta. 14 días gratis.",
+    "Crea tu propia tienda online independiente con tu marca, pagos en Chile (Flow, Webpay, Mercado Pago), despachos por comuna y 0% comisión por venta.",
 };
 
 export default function RootLayout({

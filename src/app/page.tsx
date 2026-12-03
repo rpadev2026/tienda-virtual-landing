@@ -13,7 +13,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { PricingSection } from "@/components/PricingSection";
 
 const APP_URL = (
-  process.env.NEXT_PUBLIC_APP_URL ?? "https://tiendavirtual-rho.vercel.app"
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://casa-vera.patiopyme.cl"
 ).replace(/\/$/, "");
 
 export default function LandingPage() {
@@ -21,7 +21,7 @@ export default function LandingPage() {
     <>
       <header className="site-header">
         <div className="container header-inner">
-          <a href="#" aria-label="Tienda Virtual inicio" className="brand-link">
+          <a href="#" aria-label="PatioPyme inicio" className="brand-link">
             <BrandLogo />
           </a>
 
@@ -48,9 +48,9 @@ export default function LandingPage() {
         <section className="hero desk">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <h1>Tu tienda online en Chile, sin comisiones</h1>
+              <h1>Tu propia tienda online, con tu marca y sin comisiones</h1>
               <p className="lead hero-sub">
-                Conecta Flow o Mercado Pago, configura despachos por comuna y vende hoy.
+                Cada negocio tiene su espacio independiente —sin compartir vitrina con otros ni pagar comisiones por venta. Conecta Webpay, Flow o Mercado Pago y vende hoy.
               </p>
 
               <div className="hero-ctas">
@@ -82,13 +82,13 @@ export default function LandingPage() {
               className="hero-slot"
               data-slot="hero"
               data-kind="product"
-              data-alt="Panel de administración de Tienda Virtual con liquidación directa, medios de pago en Chile y despacho por comuna"
+              data-alt="Panel de administración de PatioPyme con liquidación directa, medios de pago en Chile y despacho por comuna"
             >
               <div className="sheet stock" aria-hidden="true">
                 <div className="sheet-head">
                   <div>
                     <span className="sheet-kicker">Liquidación directa</span>
-                    <strong className="sheet-domain">tutienda.cl</strong>
+                    <strong className="sheet-domain">tumarca.patiopyme.cl</strong>
                   </div>
                   <span className="coral-stamp">0% comisión</span>
                 </div>
@@ -260,7 +260,7 @@ export default function LandingPage() {
               <a href={`${APP_URL}/crear-tienda`}>Crear tienda</a>
             </nav>
             <span className="footer-legal">
-              © {new Date().getFullYear()} Tienda Virtual, Chile
+              © {new Date().getFullYear()} PatioPyme, Chile
             </span>
           </div>
         </div>
