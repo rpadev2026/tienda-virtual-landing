@@ -15,6 +15,9 @@ import { PricingSection } from "@/components/PricingSection";
 const APP_URL = (
   process.env.NEXT_PUBLIC_APP_URL ?? "https://casa-vera.patiopyme.cl"
 ).replace(/\/$/, "");
+const DEMO_URL = (
+  process.env.NEXT_PUBLIC_DEMO_URL ?? "https://casa-vera.patiopyme.cl"
+).replace(/\/$/, "");
 
 export default function LandingPage() {
   return (
@@ -57,7 +60,7 @@ export default function LandingPage() {
                 <a href={`${APP_URL}/crear-tienda`} className="btn btn--ink">
                   Crear mi tienda gratis
                 </a>
-                <a href={`${APP_URL}/?tenant=casa-vera`} className="btn btn--outline">
+                <a href={DEMO_URL} className="btn btn--outline">
                   Ver tienda demo
                 </a>
               </div>
