@@ -17,13 +17,13 @@ const PLANS: PlanDef[] = [
     id: "starter",
     name: "Starter",
     tagline: "Ideal para lanzar tu primera tienda y validar tus ventas.",
-    monthlyClp: 19900,
+    monthlyClp: 14900,
     features: [
       "Hasta 30 prendas activas",
       "Hasta 2 usuarios en tu equipo",
-      "Subdominio incluido",
+      "Despacho por comuna y cupones",
       "Pagos directos con Flow o Mercado Pago",
-      "0% comisión por venta",
+      "Subdominio incluido y 0% comisión",
     ],
   },
   {
@@ -36,8 +36,8 @@ const PLANS: PlanDef[] = [
       "Hasta 250 prendas activas",
       "Hasta 5 usuarios con roles",
       "Dominio propio (.cl / .com)",
-      "Tarifas por comuna/región en Chile",
-      "Cupones, ofertas y newsletter integrado",
+      "Todo lo incluido en Starter",
+      "Newsletter y campañas integradas",
     ],
   },
   {
