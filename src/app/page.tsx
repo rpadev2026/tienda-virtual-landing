@@ -148,7 +148,7 @@ export default function LandingPage() {
               <li className="step-row">
                 <h3>Sube tus prendas y precios</h3>
                 <p>
-                  Publica manualmente o carga tu catálogo por Excel con tallas, fotos, categorías, colecciones y tarifas por comuna.
+                  Publica tus prendas con tallas, stock, fotos, categorías, colecciones y tarifas por comuna desde tu panel visual.
                 </p>
               </li>
 

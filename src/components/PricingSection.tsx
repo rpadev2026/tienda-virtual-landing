@@ -49,7 +49,7 @@ const PLANS: PlanDef[] = [
       "Catálogo ilimitado de prendas",
       "Equipo y roles ilimitados",
       "Dominio propio (.cl / .com)",
-      "Importación y exportación masiva Excel",
+      "Exportación masiva de catálogo a Excel",
       "Soporte prioritario directo",
     ],
   },
