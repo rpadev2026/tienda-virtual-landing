@@ -880,15 +880,31 @@
 
 .store-preview {
   gap: var(--space-md);
+  overflow: hidden;
 }
 
 .preview-chrome {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-sm);
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
   padding-bottom: var(--space-sm);
   border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.preview-chrome .sheet-domain {
+  margin-top: 0;
+  font-size: var(--text-md);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.preview-chrome .coral-stamp {
+  flex-shrink: 0;
+  transform: none;
+  font-size: var(--text-xs);
+  padding: var(--space-3xs) var(--space-xs);
 }
 
 .preview-dots {
@@ -1040,7 +1056,15 @@
 
 @media (max-width: 40rem) {
   .sheet {
-    padding: var(--space-lg);
+    padding: var(--space-md);
+  }
+
+  .preview-dots {
+    display: none;
+  }
+
+  .preview-chrome .sheet-domain {
+    font-size: var(--text-sm);
   }
 
   .sheet-row {
