@@ -28,6 +28,7 @@ export function LoginFormClient({
   const [resetCode, setResetCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resendLoading, setResendLoading] = useState(false);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(
     initialExpiredError
@@ -120,7 +121,7 @@ export function LoginFormClient({
   const handleResendCode = async () => {
     setErrorMsg(null);
     setInfoMsg(null);
-    setLoading(true);
+    setResendLoading(true);
     try {
       const res = await fetch(`${appUrl}/api/auth`, {
         method: "POST",
@@ -140,7 +141,7 @@ export function LoginFormClient({
     } catch {
       setErrorMsg("No pudimos conectar con el servidor de tiendas.");
     } finally {
-      setLoading(false);
+      setResendLoading(false);
     }
   };
 
@@ -362,6 +363,8 @@ export function LoginFormClient({
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
+            setErrorMsg(null);
+            setInfoMsg(null);
             setRequiresEmailCode(false);
             setTwoFactorToken(null);
             setTenants([]);
@@ -415,9 +418,9 @@ export function LoginFormClient({
               className="login-inline-link"
               style={{ background: "none", border: 0, padding: 0, fontSize: "0.85rem", cursor: "pointer" }}
               onClick={handleResendCode}
-              disabled={loading}
+              disabled={loading || resendLoading}
             >
-              Reenviar código
+              {resendLoading ? "Reenviando…" : "Reenviar código"}
             </button>
           </div>
           <input

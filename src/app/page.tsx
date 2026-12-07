@@ -2,8 +2,10 @@ import Link from "next/link";
 import {
   Check,
   CreditCard,
+  ExternalLink,
   FileSpreadsheet,
   Globe,
+  Mail,
   Palette,
   ShieldCheck,
   Truck,
@@ -11,9 +13,10 @@ import {
 import { BrandLogo } from "@/components/BrandLogo";
 import { FaqSection } from "@/components/FaqSection";
 import { PricingSection } from "@/components/PricingSection";
+import { SiteHeader } from "@/components/SiteHeader";
 
 const APP_URL = (
-  process.env.NEXT_PUBLIC_APP_URL ?? "https://casa-vera.patiopyme.cl"
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://app.patiopyme.cl"
 ).replace(/\/$/, "");
 const DEMO_URL = (
   process.env.NEXT_PUBLIC_DEMO_URL ?? "https://casa-vera.patiopyme.cl"
@@ -22,46 +25,30 @@ const DEMO_URL = (
 export default function LandingPage() {
   return (
     <>
-      <header className="site-header">
-        <div className="container header-inner">
-          <a href="#" aria-label="PatioPyme inicio" className="brand-link">
-            <BrandLogo />
-          </a>
-
-          <nav className="header-nav" aria-label="Navegación principal">
-            <a href="#como-funciona">Cómo funciona</a>
-            <a href="#caracteristicas">Características</a>
-            <a href="#planes">Planes</a>
-            <a href="#faq">Preguntas frecuentes</a>
-          </nav>
-
-          <div className="header-actions">
-            <Link href="/ingresar" className="btn btn--outline">
-              Ingresar
-            </Link>
-            <a href={`${APP_URL}/crear-tienda`} className="btn btn--ink">
-              Crear tienda gratis
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader appUrl={APP_URL} />
 
       <main>
         {/* Hero: Settled on Coral felt desk */}
         <section className="hero desk">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <h1>Tu propia tienda online, con tu marca y sin comisiones</h1>
+              <h1>Tu tienda de ropa online, con tu marca y sin comisiones</h1>
               <p className="lead hero-sub">
-                Cada negocio tiene su espacio independiente —sin compartir vitrina con otros ni pagar comisiones por venta. Conecta Webpay, Flow o Mercado Pago y vende hoy.
+                Cada tienda de vestuario tiene su espacio independiente —sin compartir vitrina ni pagar comisiones por venta. Controla tallas, stock, Flow o Mercado Pago y despachos por comuna.
               </p>
 
               <div className="hero-ctas">
                 <a href={`${APP_URL}/crear-tienda`} className="btn btn--ink">
                   Crear mi tienda gratis
                 </a>
-                <a href={DEMO_URL} className="btn btn--outline">
-                  Ver tienda demo
+                <a
+                  href={DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--outline"
+                >
+                  <span>Ver tienda demo</span>
+                  <ExternalLink size={15} aria-hidden="true" />
                 </a>
               </div>
 
@@ -72,7 +59,7 @@ export default function LandingPage() {
                 </li>
                 <li>
                   <Check size={16} aria-hidden="true" className="trust-check" />
-                  <span>Webpay, Flow y Mercado Pago</span>
+                  <span>Webpay, Flow, Mercado Pago y transferencia</span>
                 </li>
                 <li>
                   <Check size={16} aria-hidden="true" className="trust-check" />
@@ -83,42 +70,58 @@ export default function LandingPage() {
 
             <div
               className="hero-slot"
-              data-slot="hero"
-              data-kind="product"
-              data-alt="Panel de administración de PatioPyme con liquidación directa, medios de pago en Chile y despacho por comuna"
+              aria-label="Vista previa ilustrativa de una tienda de ropa creada con PatioPyme"
             >
-              <div className="sheet stock" aria-hidden="true">
-                <div className="sheet-head">
-                  <div>
-                    <span className="sheet-kicker">Liquidación directa</span>
-                    <strong className="sheet-domain">tumarca.patiopyme.cl</strong>
+              <div className="sheet stock store-preview">
+                <div className="preview-chrome">
+                  <div className="preview-dots" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
                   </div>
+                  <span className="sheet-domain">tumarca.patiopyme.cl</span>
                   <span className="coral-stamp">0% comisión</span>
                 </div>
 
-                <div className="sheet-figure-row">
-                  <span className="sheet-figure-label">Comisión plataforma</span>
-                  <strong className="sheet-figure fig">0%</strong>
+                <div className="preview-store-head">
+                  <div>
+                    <strong className="preview-brand">Colección Otoño · Vista de tienda</strong>
+                    <span className="preview-meta">Ejemplo ilustrativo · Stock por talla en vivo</span>
+                  </div>
+                  <span className="preview-badge">Retiro + Starken / Blue / Chilexpress</span>
                 </div>
 
-                <dl className="sheet-ledger">
-                  <div className="sheet-row">
-                    <dt>Pasarelas</dt>
-                    <dd>Flow.cl (Webpay, Servipag, Mach) y Mercado Pago</dd>
+                <div className="preview-catalog-list">
+                  <div className="preview-item">
+                    <div className="preview-swatch swatch-1" aria-hidden="true">V</div>
+                    <div className="preview-item-info">
+                      <strong>Vestido Lino Midi</strong>
+                      <span>Tallas S · M · L</span>
+                    </div>
+                    <strong className="fig preview-price">$29.990</strong>
                   </div>
-                  <div className="sheet-row">
-                    <dt>Despacho</dt>
-                    <dd>Tarifas por comuna y retiro en tienda</dd>
+                  <div className="preview-item">
+                    <div className="preview-swatch swatch-2" aria-hidden="true">C</div>
+                    <div className="preview-item-info">
+                      <strong>Chaleco Tejido Alpaca</strong>
+                      <span>Tallas Única · M</span>
+                    </div>
+                    <strong className="fig preview-price">$24.990</strong>
                   </div>
-                  <div className="sheet-row">
-                    <dt>Inventario</dt>
-                    <dd>Reserva transaccional por talla en checkout</dd>
+                  <div className="preview-item">
+                    <div className="preview-swatch swatch-3" aria-hidden="true">P</div>
+                    <div className="preview-item-info">
+                      <strong>Pantalón Sastrero</strong>
+                      <span>Tallas 36 · 38 · 40</span>
+                    </div>
+                    <strong className="fig preview-price">$34.990</strong>
                   </div>
-                  <div className="sheet-row">
-                    <dt>Panel unificado</dt>
-                    <dd>Pedidos, stock, cupones y portada editable</dd>
-                  </div>
-                </dl>
+                </div>
+
+                <div className="preview-checkout-bar">
+                  <span>Cobro directo a tu cuenta</span>
+                  <strong>Flow · Mercado Pago · CuentaRUT</strong>
+                </div>
               </div>
             </div>
           </div>
@@ -128,9 +131,9 @@ export default function LandingPage() {
         <section id="como-funciona" className="section">
           <div className="container">
             <div className="section-head">
-              <h2>Tu tienda funcionando en 3 pasos</h2>
+              <h2>Tu tienda de ropa funcionando en 3 pasos</h2>
               <p className="lead">
-                Diseñado para emprendedores y marcas que quieren vender hoy mismo.
+                Diseñado para boutiques y marcas de vestuario en Chile que quieren vender hoy mismo.
               </p>
             </div>
 
@@ -176,7 +179,7 @@ export default function LandingPage() {
                   <span>Pagos locales sin intermediarios</span>
                 </dt>
                 <dd>
-                  Compatible con Flow.cl (Webpay, Servipag, Mach) y Mercado Pago Checkout Pro usando tus propias credenciales cifradas.
+                  Compatible con Flow.cl (Webpay, Servipag, Mach), Mercado Pago Checkout Pro y transferencia bancaria directa (BancoEstado / CuentaRUT).
                 </dd>
               </div>
 
@@ -216,7 +219,7 @@ export default function LandingPage() {
                   <span>Excel, cupones y newsletter</span>
                 </dt>
                 <dd>
-                  Exporta tus productos, crea cupones de primera compra o campañas de ofertas y envía novedades a tus suscriptores.
+                  Exporta tus productos, sincroniza tu catálogo con Meta y Google Shopping, crea cupones y envía novedades a tus suscriptores.
                 </dd>
               </div>
 
@@ -261,6 +264,12 @@ export default function LandingPage() {
               <a href="#planes">Planes</a>
               <Link href="/ingresar">Ingresar</Link>
               <a href={`${APP_URL}/crear-tienda`}>Crear tienda</a>
+              <Link href="/terminos">Términos</Link>
+              <Link href="/privacidad">Privacidad</Link>
+              <a href="mailto:contacto@patiopyme.cl" className="footer-contact-link">
+                <Mail size={14} aria-hidden="true" />
+                <span>contacto@patiopyme.cl</span>
+              </a>
             </nav>
             <span className="footer-legal">
               © {new Date().getFullYear()} PatioPyme, Chile

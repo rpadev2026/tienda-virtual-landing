@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PatioPyme · Tu propia tienda online en Chile con 0% comisión",
+  title: "PatioPyme · Tu tienda de ropa online en Chile con 0% comisión",
   description:
-    "Crea tu propia tienda online independiente con tu marca, pagos en Chile (Flow, Webpay, Mercado Pago), despachos por comuna y 0% comisión por venta.",
+    "Crea tu propia tienda de ropa online independiente con tu marca, control de tallas, pagos en Chile (Flow, Webpay, Mercado Pago), despachos por comuna y 0% comisión por venta.",
 };
 
 export default function RootLayout({
@@ -25,26 +24,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>
-        {children}
-        <Script id="hallmark-slots" strategy="afterInteractive">{`
-          window.hallmarkSlots = (m) => {
-            for (const [k, v] of Object.entries(m)) {
-              const s = document.querySelector(\`[data-slot="\${k}"]\`);
-              if (!s) continue;
-              const im = new Image();
-              im.src = typeof v === 'string' ? v : v.src;
-              im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || '';
-              s.querySelectorAll(':scope > img').forEach((o) => o.remove());
-              s.prepend(im);
-            }
-          };
-          document.querySelectorAll('[data-slot] img').forEach((i) => {
-            if (i.complete && !i.naturalWidth) i.remove();
-            else i.addEventListener('error', () => i.remove(), { once: true });
-          });
-        `}</Script>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

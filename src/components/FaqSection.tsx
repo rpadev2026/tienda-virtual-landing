@@ -22,7 +22,15 @@ const FAQS = [
   },
   {
     q: "¿Qué pasa al terminar los 14 días de prueba?",
-    a: "Puedes activar tu plan mensual desde tu panel de administración pagando con Flow. Tus productos y configuración se mantienen intactos.",
+    a: "Puedes activar tu plan mensual o anual desde tu panel de administración pagando con Flow o Mercado Pago. Tus prendas y configuración se mantienen intactos.",
+  },
+  {
+    q: "¿Cómo funcionan las boletas o facturas ante el SII?",
+    a: "Cada tienda recibe sus pagos directo en su propia cuenta de Flow.cl, Mercado Pago o transferencia bancaria, y emite su boleta o factura electrónica al cliente como en cualquier venta de su comercio.",
+  },
+  {
+    q: "¿Puedo cancelar o exportar mi catálogo si me cambio?",
+    a: "Sí. No hay contratos de permanencia ni multas. Puedes exportar tus prendas a Excel o cancelar tu suscripción cuando quieras desde tu panel.",
   },
 ];
 
@@ -42,12 +50,14 @@ export function FaqSection() {
         <div className="faq-list">
           {FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
+            const panelId = `faq-panel-${idx}`;
             return (
               <div key={item.q} className="faq-item">
                 <button
                   type="button"
                   className="faq-trigger"
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                 >
                   <span>{item.q}</span>
@@ -57,7 +67,11 @@ export function FaqSection() {
                     className={isOpen ? "faq-chevron faq-chevron-open" : "faq-chevron"}
                   />
                 </button>
-                {isOpen ? <p className="faq-answer">{item.a}</p> : null}
+                {isOpen ? (
+                  <p id={panelId} className="faq-answer">
+                    {item.a}
+                  </p>
+                ) : null}
               </div>
             );
           })}

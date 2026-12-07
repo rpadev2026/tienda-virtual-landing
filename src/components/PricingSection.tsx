@@ -76,6 +76,7 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
           <div className="billing-toggle" role="group" aria-label="Frecuencia de pago">
             <button
               type="button"
+              aria-pressed={!annual}
               className={!annual ? "billing-btn billing-btn-active" : "billing-btn"}
               onClick={() => setAnnual(false)}
             >
@@ -83,6 +84,7 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
             </button>
             <button
               type="button"
+              aria-pressed={annual}
               className={annual ? "billing-btn billing-btn-active" : "billing-btn"}
               onClick={() => setAnnual(true)}
             >
@@ -94,6 +96,10 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
         <div className="pricing-grid">
           {PLANS.map((plan) => {
             const price = annual ? Math.round(plan.monthlyClp * 0.8) : plan.monthlyClp;
+            const annualTotal = price * 12;
+            const ctaHref = `${appUrl}/crear-tienda?plan=${plan.id}&billing=${
+              annual ? "annual" : "monthly"
+            }`;
             return (
               <article
                 key={plan.id}
@@ -107,9 +113,19 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
                   <p className="plan-tagline">{plan.tagline}</p>
                 </div>
 
-                <div className="plan-price">
-                  <strong className="fig">{formatClp(price)}</strong>
-                  <span>CLP / mes</span>
+                <div className="plan-price-wrap">
+                  <div className="plan-price">
+                    <strong className="fig">{formatClp(price)}</strong>
+                    <span>CLP / mes</span>
+                    {annual ? (
+                      <s className="plan-price-old fig">{formatClp(plan.monthlyClp)}</s>
+                    ) : null}
+                  </div>
+                  {annual ? (
+                    <p className="plan-annual-note">
+                      Facturado anualmente ({formatClp(annualTotal)} CLP/año)
+                    </p>
+                  ) : null}
                 </div>
 
                 <ul className="plan-features">
@@ -122,7 +138,7 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
                 </ul>
 
                 <a
-                  href={`${appUrl}/crear-tienda`}
+                  href={ctaHref}
                   className={`btn ${plan.popular ? "btn--ink" : "btn--outline"} btn-full`}
                 >
                   Comenzar 14 días gratis
