@@ -20,6 +20,7 @@ import {
 import { BrandLogo } from "@/components/BrandLogo";
 import { FaqSection } from "@/components/FaqSection";
 import { HeroShowcase } from "@/components/HeroShowcase";
+import { HeroSubdomainForm } from "@/components/HeroSubdomainForm";
 import { PricingSection } from "@/components/PricingSection";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WhatsAppFloat, buildWhatsAppUrl } from "@/components/WhatsAppFloat";
@@ -81,10 +82,9 @@ export default function LandingPage() {
                 0% comisión por venta y planes desde $7.990 CLP/mes (IVA incluido).
               </p>
 
-              <div className="hero-ctas">
-                <a href={`${APP_URL}/crear-tienda`} className="btn btn--ink">
-                  Crear mi tienda gratis
-                </a>
+              <HeroSubdomainForm appUrl={APP_URL} />
+
+              <div className="hero-ctas hero-ctas-secondary">
                 {waHeroUrl ? (
                   <a
                     href={waHeroUrl}
