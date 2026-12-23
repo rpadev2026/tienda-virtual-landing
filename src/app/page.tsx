@@ -109,7 +109,7 @@ export default function LandingPage() {
                 </li>
                 <li>
                   <Check size={16} aria-hidden="true" className="trust-check" />
-                  <span>Flow, Mercado Pago, transferencia y cheque B2B</span>
+                  <span>Flow, Mercado Pago y transferencia bancaria</span>
                 </li>
                 <li>
                   <Check size={16} aria-hidden="true" className="trust-check" />
@@ -130,7 +130,7 @@ export default function LandingPage() {
               <li>Flow.cl</li>
               <li>Mercado Pago</li>
               <li>Webpay (vía pasarela)</li>
-              <li>Transferencia / Cheque B2B</li>
+              <li>Transferencia B2B</li>
               <li>Despacho por comuna</li>
               <li>Dominio propio .cl</li>
             </ul>
@@ -194,7 +194,7 @@ export default function LandingPage() {
                 <ul className="niche-points">
                   <li><Check size={15} aria-hidden="true" /><span>Precio detalle y mayorista por SKU / marca</span></li>
                   <li><Check size={15} aria-hidden="true" /><span>Clientes empresa (RUT, giro), crédito y aprobación</span></li>
-                  <li><Check size={15} aria-hidden="true" /><span>Carga masiva Excel, transferencia y cheque</span></li>
+                  <li><Check size={15} aria-hidden="true" /><span>Carga masiva Excel y transferencia directa</span></li>
                 </ul>
                 <div className="niche-actions">
                   <a href={`${APP_URL}/crear-tienda?vertical=productos`} className="btn btn--ink">
@@ -289,7 +289,7 @@ export default function LandingPage() {
                     <td>Requiere apps en USD</td>
                   </tr>
                   <tr>
-                    <th scope="row">Crédito empresa + cheque</th>
+                    <th scope="row">Crédito empresa</th>
                     <td className="compare-ours"><strong>Incluido (Empresa)</strong></td>
                     <td>No nativo</td>
                     <td>No nativo</td>
@@ -367,7 +367,7 @@ export default function LandingPage() {
                   <span>Pagos locales sin intermediarios</span>
                 </dt>
                 <dd>
-                  Flow.cl, Mercado Pago Checkout Pro, transferencia bancaria directa y pago con cheque para clientes empresa aprobados.
+                  Flow.cl, Mercado Pago Checkout Pro y transferencia bancaria directa para clientes B2C y empresas aprobadas.
                 </dd>
               </div>
 

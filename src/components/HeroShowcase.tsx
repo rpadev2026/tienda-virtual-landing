@@ -155,7 +155,7 @@ export function HeroShowcase({
             </div>
 
             <div className="preview-checkout-bar">
-              <span>Flow · Transferencia · Cheque B2B</span>
+              <span>Flow · Mercado Pago · Transferencia</span>
               <a
                 href={demoB2bUrl}
                 target="_blank"

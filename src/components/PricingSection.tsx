@@ -55,7 +55,7 @@ const PLANS: PlanDef[] = [
       "Catálogo ilimitado de productos",
       "Clientes empresa (RUT, giro, aprobación)",
       "Precios mayoristas y límite de crédito",
-      "Pagos con transferencia y cheque B2B",
+      "Pagos con transferencia B2B y crédito",
       "Equipo y roles ilimitados",
       "Soporte prioritario directo por WhatsApp",
     ],
