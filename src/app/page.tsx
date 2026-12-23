@@ -90,13 +90,13 @@ export default function LandingPage() {
                     href={waHeroUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn--outline"
+                    className="btn btn--ink"
                   >
                     <MessageCircle size={16} aria-hidden="true" />
                     <span>Hablar por WhatsApp</span>
                   </a>
                 ) : (
-                  <a href="#rubros" className="btn btn--outline">
+                  <a href="#rubros" className="btn btn--ink">
                     <span>Explorar rubros y demos</span>
                   </a>
                 )}
