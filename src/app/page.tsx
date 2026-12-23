@@ -1,174 +1,362 @@
 import Link from "next/link";
 import {
+  Building2,
   Check,
+  Coffee,
   CreditCard,
   ExternalLink,
   FileSpreadsheet,
   Globe,
   Mail,
+  MessageCircle,
+  Package,
   Palette,
+  Scale,
+  Scissors,
   ShieldCheck,
+  Shirt,
   Truck,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { FaqSection } from "@/components/FaqSection";
+import { HeroShowcase } from "@/components/HeroShowcase";
 import { PricingSection } from "@/components/PricingSection";
 import { SiteHeader } from "@/components/SiteHeader";
+import { WhatsAppFloat, buildWhatsAppUrl } from "@/components/WhatsAppFloat";
 
 const APP_URL = (
   process.env.NEXT_PUBLIC_APP_URL ?? "https://app.patiopyme.cl"
 ).replace(/\/$/, "");
-const DEMO_URL = (
-  process.env.NEXT_PUBLIC_DEMO_URL ?? "https://casa-vera.patiopyme.cl"
+const DEMO_ROPA_URL = (
+  process.env.NEXT_PUBLIC_DEMO_ROPA_URL ??
+  process.env.NEXT_PUBLIC_DEMO_URL ??
+  "https://casa-vera.patiopyme.cl"
 ).replace(/\/$/, "");
+const DEMO_B2B_URL = (
+  process.env.NEXT_PUBLIC_DEMO_B2B_URL ?? "https://productos.patiopyme.cl"
+).replace(/\/$/, "");
+const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").trim();
+
+const WAITLIST_NICHES = [
+  {
+    name: "Cafeterías",
+    desc: "Carta digital, pedidos para retiro y control de mesas.",
+    Icon: Coffee,
+  },
+  {
+    name: "Barberías",
+    desc: "Agenda de horas, servicios por barbero y recordatorios.",
+    Icon: Scissors,
+  },
+  {
+    name: "Estudios Jurídicos",
+    desc: "Perfil profesional, reservas de consulta y seguimiento de casos.",
+    Icon: Scale,
+  },
+];
 
 export default function LandingPage() {
+  const waHeroUrl = buildWhatsAppUrl(
+    WHATSAPP_NUMBER,
+    "Hola PatioPyme, quiero asesoría para elegir el mejor plan para mi negocio."
+  );
+  const waFounderUrl = buildWhatsAppUrl(
+    WHATSAPP_NUMBER,
+    "Hola PatioPyme, me interesa el programa Tiendas Fundadoras con carga inicial de catálogo Excel gratis."
+  );
+
   return (
     <>
       <SiteHeader appUrl={APP_URL} />
 
       <main>
-        {/* Hero: Settled on Coral felt desk */}
+        {/* Hero: Settled on Coral felt desk with interactive 2-niche switcher */}
         <section className="hero desk">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <h1>Tu tienda de ropa online, con tu marca y sin comisiones</h1>
+              <h1>Tu tienda online lista para tu rubro en Chile, sin comisiones</h1>
               <p className="lead hero-sub">
-                Cada tienda de vestuario tiene su espacio independiente —sin compartir vitrina ni pagar comisiones por venta. Controla tallas, stock, Flow o Mercado Pago y despachos por comuna.
+                Elige la plataforma diseñada para tu negocio —<strong>boutique de ropa</strong> o{" "}
+                <strong>e-commerce de productos y venta mayorista B2B</strong>—. Con tu marca,
+                0% comisión por venta y planes desde $7.990 CLP/mes (IVA incluido).
               </p>
 
               <div className="hero-ctas">
                 <a href={`${APP_URL}/crear-tienda`} className="btn btn--ink">
                   Crear mi tienda gratis
                 </a>
-                <a
-                  href={DEMO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--outline"
-                >
-                  <span>Ver tienda demo</span>
-                  <ExternalLink size={15} aria-hidden="true" />
-                </a>
+                {waHeroUrl ? (
+                  <a
+                    href={waHeroUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--outline"
+                  >
+                    <MessageCircle size={16} aria-hidden="true" />
+                    <span>Hablar por WhatsApp</span>
+                  </a>
+                ) : (
+                  <a href="#rubros" className="btn btn--outline">
+                    <span>Explorar rubros y demos</span>
+                  </a>
+                )}
               </div>
 
               <ul className="hero-trust">
                 <li>
                   <Check size={16} aria-hidden="true" className="trust-check" />
-                  <span>Sin tarjeta de crédito</span>
+                  <span>14 días gratis, sin tarjeta</span>
                 </li>
                 <li>
                   <Check size={16} aria-hidden="true" className="trust-check" />
-                  <span>Webpay, Flow, Mercado Pago y transferencia</span>
+                  <span>Flow, Mercado Pago, transferencia y cheque B2B</span>
                 </li>
                 <li>
                   <Check size={16} aria-hidden="true" className="trust-check" />
-                  <span>Lista en minutos</span>
+                  <span>Planes finales desde $7.990 (IVA incl.)</span>
                 </li>
               </ul>
             </div>
 
-            <div
-              className="hero-slot"
-              aria-label="Vista previa ilustrativa de una tienda de ropa creada con PatioPyme"
-            >
-              <div className="sheet stock store-preview">
-                <div className="preview-chrome">
-                  <div className="preview-dots" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <span className="sheet-domain">tumarca.patiopyme.cl</span>
-                  <span className="coral-stamp">0% comisión</span>
-                </div>
+            <HeroShowcase demoRopaUrl={DEMO_ROPA_URL} demoB2bUrl={DEMO_B2B_URL} />
+          </div>
+        </section>
 
-                <div className="preview-store-head">
-                  <div>
-                    <strong className="preview-brand">Colección Otoño · Vista de tienda</strong>
-                    <span className="preview-meta">Ejemplo ilustrativo · Stock por talla en vivo</span>
-                  </div>
-                  <span className="preview-badge">Retiro + Starken / Blue / Chilexpress</span>
-                </div>
+        {/* Compact ecosystem & local readiness strip */}
+        <section className="ecosystem-strip" aria-label="Medios y herramientas compatibles en Chile">
+          <div className="container ecosystem-inner">
+            <span className="ecosystem-label">Listo para operar en Chile</span>
+            <ul className="ecosystem-list">
+              <li>Flow.cl</li>
+              <li>Mercado Pago</li>
+              <li>Webpay (vía pasarela)</li>
+              <li>Transferencia / Cheque B2B</li>
+              <li>Despacho por comuna</li>
+              <li>Dominio propio .cl</li>
+            </ul>
+          </div>
+        </section>
 
-                <div className="preview-catalog-list">
-                  <div className="preview-item">
-                    <div className="preview-swatch swatch-1" aria-hidden="true">V</div>
-                    <div className="preview-item-info">
-                      <strong>Vestido Lino Midi</strong>
-                      <span>Tallas S · M · L</span>
-                    </div>
-                    <strong className="fig preview-price">$29.990</strong>
-                  </div>
-                  <div className="preview-item">
-                    <div className="preview-swatch swatch-2" aria-hidden="true">C</div>
-                    <div className="preview-item-info">
-                      <strong>Chaleco Tejido Alpaca</strong>
-                      <span>Tallas Única · M</span>
-                    </div>
-                    <strong className="fig preview-price">$24.990</strong>
-                  </div>
-                  <div className="preview-item">
-                    <div className="preview-swatch swatch-3" aria-hidden="true">P</div>
-                    <div className="preview-item-info">
-                      <strong>Pantalón Sastrero</strong>
-                      <span>Tallas 36 · 38 · 40</span>
-                    </div>
-                    <strong className="fig preview-price">$34.990</strong>
-                  </div>
-                </div>
+        {/* Rubros: 2 activos + 3 próximamente (lista de espera) */}
+        <section id="rubros" className="section">
+          <div className="container">
+            <div className="section-head">
+              <h2>Elige la plataforma según tu negocio</h2>
+              <p className="lead">
+                En lugar de una plantilla vacía, partes con una tienda ya pensada para cómo vende tu rubro.
+              </p>
+            </div>
 
-                <div className="preview-checkout-bar">
-                  <span>Cobro directo a tu cuenta</span>
-                  <strong>Flow · Mercado Pago · CuentaRUT</strong>
+            <div className="niches-grid">
+              <article className="niche-card stock">
+                <div className="niche-card-head">
+                  <span className="niche-icon-wrap" aria-hidden="true">
+                    <Shirt size={20} />
+                  </span>
+                  <span className="niche-status niche-status-live">Disponible</span>
                 </div>
+                <h3>Moda y Boutique</h3>
+                <p>
+                  Pensado para tiendas de vestuario femenino, calzado y accesorios que necesitan una presentación editorial y control exacto por talla.
+                </p>
+                <ul className="niche-points">
+                  <li><Check size={15} aria-hidden="true" /><span>Variantes por talla y color con stock protegido</span></li>
+                  <li><Check size={15} aria-hidden="true" /><span>Colecciones, campañas y lookbook visual</span></li>
+                  <li><Check size={15} aria-hidden="true" /><span>Retiro en tienda y tarifas por comuna</span></li>
+                </ul>
+                <div className="niche-actions">
+                  <a href={`${APP_URL}/crear-tienda?vertical=ropa`} className="btn btn--ink">
+                    Crear tienda de ropa
+                  </a>
+                  <a
+                    href={DEMO_ROPA_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--outline"
+                  >
+                    <span>Ver demo</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+
+              <article className="niche-card stock">
+                <div className="niche-card-head">
+                  <span className="niche-icon-wrap niche-icon-b2b" aria-hidden="true">
+                    <Package size={20} />
+                  </span>
+                  <span className="niche-status niche-status-live">Disponible</span>
+                </div>
+                <h3>Productos y Venta Mayorista (B2B)</h3>
+                <p>
+                  Ideal para artículos de aseo, librerías, ferreterías, insumos y distribuidoras que venden tanto a público final como a empresas.
+                </p>
+                <ul className="niche-points">
+                  <li><Check size={15} aria-hidden="true" /><span>Precio detalle y mayorista por SKU / marca</span></li>
+                  <li><Check size={15} aria-hidden="true" /><span>Clientes empresa (RUT, giro), crédito y aprobación</span></li>
+                  <li><Check size={15} aria-hidden="true" /><span>Carga masiva Excel, transferencia y cheque</span></li>
+                </ul>
+                <div className="niche-actions">
+                  <a href={`${APP_URL}/crear-tienda?vertical=productos`} className="btn btn--ink">
+                    Crear tienda de productos
+                  </a>
+                  <a
+                    href={DEMO_B2B_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--outline"
+                  >
+                    <span>Ver demo</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div className="roadmap-block">
+              <div className="roadmap-head">
+                <span className="roadmap-eyebrow">Próximamente en PatioPyme</span>
+                <p>Escríbenos para anotarte en la lista de espera y priorizar el próximo rubro.</p>
+              </div>
+              <div className="roadmap-grid">
+                {WAITLIST_NICHES.map(({ name, desc, Icon }) => {
+                  const waitlistHref =
+                    buildWhatsAppUrl(
+                      WHATSAPP_NUMBER,
+                      `Hola PatioPyme, quiero anotarme en la lista de espera para ${name}.`
+                    ) ?? `mailto:contacto@patiopyme.cl?subject=${encodeURIComponent(`Lista de espera: ${name}`)}`;
+                  return (
+                    <article key={name} className="roadmap-card">
+                      <div className="roadmap-card-top">
+                        <Icon size={18} aria-hidden="true" className="feature-icon" />
+                        <strong>{name}</strong>
+                        <span className="roadmap-pill">Pronto</span>
+                      </div>
+                      <p>{desc}</p>
+                      <a
+                        href={waitlistHref}
+                        target={waitlistHref.startsWith("https://") ? "_blank" : undefined}
+                        rel={waitlistHref.startsWith("https://") ? "noopener noreferrer" : undefined}
+                        className="roadmap-link"
+                      >
+                        Unirme a la lista →
+                      </a>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </div>
         </section>
 
-        {/* Cómo funciona: numbered sequence, no cards */}
+        {/* Honest comparison against market alternatives */}
+        <section id="comparativa" className="section section-paper-2">
+          <div className="container">
+            <div className="section-head">
+              <h2>Lo que realmente te cuesta vender online en Chile</h2>
+              <p className="lead">
+                Sin sorpresas en dólares, sin recargo por usar pasarelas locales y sin armar un puzle de apps pagas.
+              </p>
+            </div>
+
+            <div className="compare-wrap stock">
+              <table className="compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Qué incluye</th>
+                    <th scope="col" className="compare-ours">PatioPyme</th>
+                    <th scope="col">Tiendanube</th>
+                    <th scope="col">Shopify Chile</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Precio de entrada</th>
+                    <td className="compare-ours"><strong>$7.990 CLP (IVA incl.)</strong></td>
+                    <td>$7.999 + IVA (~$9.519)</td>
+                    <td>Desde US$25 + IVA</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Comisión extra por venta</th>
+                    <td className="compare-ours"><strong>0%</strong></td>
+                    <td>0%</td>
+                    <td>2% en plan Basic</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Venta mayorista / B2B nativo</th>
+                    <td className="compare-ours"><strong>Incluido (Empresa)</strong></td>
+                    <td>Requiere apps / plan alto</td>
+                    <td>Requiere apps en USD</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Crédito empresa + cheque</th>
+                    <td className="compare-ours"><strong>Incluido (Empresa)</strong></td>
+                    <td>No nativo</td>
+                    <td>No nativo</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Carga masiva Excel</th>
+                    <td className="compare-ours"><strong>Desde Pro ($19.990 IVA incl.)</strong></td>
+                    <td>En planes medios/altos</td>
+                    <td>CSV básico / apps</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Soporte cercano en Chile</th>
+                    <td className="compare-ours"><strong>Directo en español</strong></td>
+                    <td>Chat / WA (según plan)</td>
+                    <td>Global</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="compare-note">
+              Valores referenciales públicos en Chile a la fecha. Todas las plataformas aplican además la comisión propia de la pasarela de pago externa que elijas (Flow, Mercado Pago o Transbank).
+            </p>
+          </div>
+        </section>
+
+        {/* Cómo funciona */}
         <section id="como-funciona" className="section">
           <div className="container">
             <div className="section-head">
-              <h2>Tu tienda de ropa funcionando en 3 pasos</h2>
+              <h2>Tu tienda funcionando en 3 pasos</h2>
               <p className="lead">
-                Diseñado para boutiques y marcas de vestuario en Chile que quieren vender hoy mismo.
+                Sin depender de programadores ni configuraciones interminables.
               </p>
             </div>
 
             <ol className="steps-list">
               <li className="step-row">
-                <h3>Elige tu nombre y subdominio</h3>
+                <h3>Elige tu rubro y subdominio</h3>
                 <p>
-                  Completa el registro en segundos, selecciona tu paleta de colores inicial y accede de inmediato a tu tienda y panel.
+                  Selecciona Moda y Boutique o Productos y B2B, define tu nombre y accede de inmediato a tu tienda y panel visual.
                 </p>
               </li>
 
               <li className="step-row">
-                <h3>Sube tus prendas y precios</h3>
+                <h3>Carga tus productos y precios</h3>
                 <p>
-                  Publica tus prendas con tallas, stock, fotos, categorías, colecciones y tarifas por comuna desde tu panel visual.
+                  Publica a mano o importa cientos de SKUs desde Excel con stock, marcas, tallas o precios mayoristas y tarifas por comuna.
                 </p>
               </li>
 
               <li className="step-row">
                 <h3>Conecta tu pasarela y vende</h3>
                 <p>
-                  Ingresa tus llaves de Flow.cl o Mercado Pago y recibe el 100% de tus ventas directo en tu cuenta, sin comisiones extras.
+                  Configura Flow.cl, Mercado Pago o transferencia bancaria y recibe el 100% de tus ventas directo en tu cuenta.
                 </p>
               </li>
             </ol>
           </div>
         </section>
 
-        {/* Características: ruled 2-column specification list */}
+        {/* Características */}
         <section id="caracteristicas" className="section section-paper-2">
           <div className="container">
             <div className="section-head">
-              <h2>Herramientas reales para vender en Chile</h2>
+              <h2>Herramientas reales para B2C y B2B</h2>
               <p className="lead">
-                Todo lo que necesitas para operar tu catálogo, pagos y despachos cada día.
+                Todo lo necesario para operar catálogo, pagos, crédito empresa y despachos en Chile.
               </p>
             </div>
 
@@ -179,7 +367,17 @@ export default function LandingPage() {
                   <span>Pagos locales sin intermediarios</span>
                 </dt>
                 <dd>
-                  Compatible con Flow.cl (Webpay, Servipag, Mach), Mercado Pago Checkout Pro y transferencia bancaria directa (BancoEstado / CuentaRUT).
+                  Flow.cl, Mercado Pago Checkout Pro, transferencia bancaria directa y pago con cheque para clientes empresa aprobados.
+                </dd>
+              </div>
+
+              <div className="feature-row">
+                <dt>
+                  <Building2 size={20} aria-hidden="true" className="feature-icon" />
+                  <span>Clientes empresa y crédito</span>
+                </dt>
+                <dd>
+                  Registro con RUT, razón social y giro, flujo de aprobación, límite de crédito y días de pago para distribuidoras B2B.
                 </dd>
               </div>
 
@@ -189,50 +387,76 @@ export default function LandingPage() {
                   <span>Despachos por comuna y retiro</span>
                 </dt>
                 <dd>
-                  Configura retiro en tienda gratuito, tarifas por región o comuna en Chile y envío gratis sobre cierto monto.
+                  Configura retiro gratuito en tienda, tarifas diferenciadas por región o comuna y envío gratis sobre el monto que definas.
                 </dd>
               </div>
 
               <div className="feature-row">
                 <dt>
                   <ShieldCheck size={20} aria-hidden="true" className="feature-icon" />
-                  <span>Stock protegido por talla</span>
+                  <span>Stock protegido en checkout</span>
                 </dt>
                 <dd>
-                  Reserva transaccional en checkout para evitar sobreventa cuando dos clientas compran la última unidad al mismo tiempo.
-                </dd>
-              </div>
-
-              <div className="feature-row">
-                <dt>
-                  <Palette size={20} aria-hidden="true" className="feature-icon" />
-                  <span>Diseño 100% administrable</span>
-                </dt>
-                <dd>
-                  Edita logo, favicon, paleta de colores, portada, menús desplegables, pie de página y secciones destacadas sin código.
+                  Reserva transaccional mientras el cliente paga para evitar sobreventa por talla o por SKU en productos de alta rotación.
                 </dd>
               </div>
 
               <div className="feature-row">
                 <dt>
                   <FileSpreadsheet size={20} aria-hidden="true" className="feature-icon" />
-                  <span>Excel, cupones y newsletter</span>
+                  <span>Excel masivo, cupones y campañas</span>
                 </dt>
                 <dd>
-                  Exporta tus productos, sincroniza tu catálogo con Meta y Google Shopping, crea cupones y envía novedades a tus suscriptores.
+                  Importa y exporta tu catálogo en Excel, activa campañas de descuento, cupones y correos a tus clientes.
                 </dd>
               </div>
 
               <div className="feature-row">
                 <dt>
-                  <Globe size={20} aria-hidden="true" className="feature-icon" />
-                  <span>Dominio propio .cl o .com</span>
+                  <Palette size={20} aria-hidden="true" className="feature-icon" />
+                  <span>Marca y dominio propio .cl</span>
                 </dt>
                 <dd>
-                  Empieza con tu subdominio y conecta tu dominio personalizado directamente desde el panel cuando pases a Pro.
+                  Edita logo, paleta de colores, banners y secciones sin código. Conecta tu dominio personalizado .cl o .com desde el plan Pro.
                 </dd>
               </div>
             </dl>
+          </div>
+        </section>
+
+        {/* Founder program instead of fake testimonials */}
+        <section className="section founder-section">
+          <div className="container">
+            <div className="founder-card stock">
+              <div className="founder-copy">
+                <span className="coral-stamp">Programa Fundadores · 20 cupos</span>
+                <h2>Te ayudamos a migrar tu catálogo desde Excel gratis</h2>
+                <p className="lead">
+                  Si estás entre las primeras 20 pymes que lanzan su tienda en PatioPyme, cargamos tu catálogo inicial sin costo y congelas tu precio de lanzamiento mientras mantengas el plan activo.
+                </p>
+              </div>
+              <div className="founder-actions">
+                <a href={`${APP_URL}/crear-tienda`} className="btn btn--ink">
+                  Reservar mi cupo
+                </a>
+                {waFounderUrl ? (
+                  <a
+                    href={waFounderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--outline"
+                  >
+                    <MessageCircle size={16} aria-hidden="true" />
+                    <span>Consultar por WhatsApp</span>
+                  </a>
+                ) : (
+                  <a href="mailto:contacto@patiopyme.cl" className="btn btn--outline">
+                    <Mail size={16} aria-hidden="true" />
+                    <span>Escribir por correo</span>
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -246,21 +470,28 @@ export default function LandingPage() {
         <div className="container">
           <div className="footer-statement">
             <div>
-              <h2>Lleva tu marca al siguiente nivel hoy</h2>
+              <h2>Lleva tu negocio online sin pagar comisiones</h2>
               <p className="lead">
-                Prueba la plataforma gratis durante 14 días, sube tus primeras prendas y vende sin pagar comisiones por transacción.
+                Prueba gratis 14 días, elige tu rubro y empieza a vender directo a tus clientes o empresas en Chile.
               </p>
             </div>
-            <a href={`${APP_URL}/crear-tienda`} className="btn btn--card">
-              Crear mi tienda gratis
-            </a>
+            <div className="footer-cta-group">
+              <a href={`${APP_URL}/crear-tienda`} className="btn btn--card">
+                Crear mi tienda gratis
+              </a>
+              <span className="footer-cta-note">
+                <Globe size={14} aria-hidden="true" />
+                <span>Subdominio incluido · Dominio .cl desde Pro</span>
+              </span>
+            </div>
           </div>
 
           <div className="footer-inner">
             <BrandLogo dark />
             <nav className="footer-links" aria-label="Enlaces del pie de página">
+              <a href="#rubros">Rubros</a>
+              <a href="#comparativa">Comparativa</a>
               <a href="#como-funciona">Cómo funciona</a>
-              <a href="#caracteristicas">Características</a>
               <a href="#planes">Planes</a>
               <Link href="/ingresar">Ingresar</Link>
               <a href={`${APP_URL}/crear-tienda`}>Crear tienda</a>
@@ -277,6 +508,8 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+
+      <WhatsAppFloat phone={WHATSAPP_NUMBER} />
     </>
   );
 }

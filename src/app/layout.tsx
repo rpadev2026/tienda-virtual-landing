@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PatioPyme · Tu tienda de ropa online en Chile con 0% comisión",
+  title: "PatioPyme · Tiendas online para boutiques y venta mayorista B2B en Chile",
   description:
-    "Crea tu propia tienda de ropa online independiente con tu marca, control de tallas, pagos en Chile (Flow, Webpay, Mercado Pago), despachos por comuna y 0% comisión por venta.",
+    "Plataformas listas para tu rubro en Chile con 0% comisión por venta: Moda y Boutique o E-commerce de Productos y Venta Mayorista B2B (aseo, librerías, distribuidoras). Planes desde $7.990 CLP/mes IVA incluido.",
 };
 
 export default function RootLayout({

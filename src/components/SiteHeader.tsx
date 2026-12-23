@@ -16,10 +16,11 @@ export function SiteHeader({ appUrl }: { appUrl: string }) {
         </a>
 
         <nav className="header-nav" aria-label="Navegación principal">
+          <a href="#rubros">Rubros</a>
+          <a href="#comparativa">Comparativa</a>
           <a href="#como-funciona">Cómo funciona</a>
-          <a href="#caracteristicas">Características</a>
           <a href="#planes">Planes</a>
-          <a href="#faq">Preguntas frecuentes</a>
+          <a href="#faq">FAQ</a>
         </nav>
 
         <div className="header-actions">
@@ -48,11 +49,14 @@ export function SiteHeader({ appUrl }: { appUrl: string }) {
           className="mobile-nav-drawer"
           aria-label="Navegación móvil"
         >
+          <a href="#rubros" onClick={() => setMenuOpen(false)}>
+            Rubros
+          </a>
+          <a href="#comparativa" onClick={() => setMenuOpen(false)}>
+            Comparativa
+          </a>
           <a href="#como-funciona" onClick={() => setMenuOpen(false)}>
             Cómo funciona
-          </a>
-          <a href="#caracteristicas" onClick={() => setMenuOpen(false)}>
-            Características
           </a>
           <a href="#planes" onClick={() => setMenuOpen(false)}>
             Planes

@@ -4,53 +4,60 @@ import React, { useState } from "react";
 import { Check } from "lucide-react";
 
 interface PlanDef {
-  id: "starter" | "pro" | "boutique";
+  id: "emprende" | "pro" | "empresa";
   name: string;
   tagline: string;
   monthlyClp: number;
   popular?: boolean;
+  ctaLabel: string;
   features: string[];
 }
 
 const PLANS: PlanDef[] = [
   {
-    id: "starter",
-    name: "Starter",
-    tagline: "Ideal para lanzar tu primera tienda y validar tus ventas.",
-    monthlyClp: 14900,
+    id: "emprende",
+    name: "Emprende",
+    tagline: "Para lanzar tu tienda online y empezar a vender con tu propia marca.",
+    monthlyClp: 7990,
+    ctaLabel: "Comenzar 14 días gratis",
     features: [
-      "Hasta 30 prendas activas",
+      "Hasta 100 productos activos",
       "Hasta 2 usuarios en tu equipo",
-      "Despacho por comuna y cupones",
-      "Pagos directos con Flow o Mercado Pago",
-      "Subdominio incluido y 0% comisión",
+      "Subdominio incluido (.patiopyme.cl)",
+      "Despacho por comuna, retiro y cupones",
+      "Pagos con Flow, Mercado Pago o transferencia",
+      "0% comisión por venta",
     ],
   },
   {
     id: "pro",
     name: "Pro",
-    tagline: "Para marcas en crecimiento con dominio propio y más catálogo.",
-    monthlyClp: 39900,
+    tagline: "Para tiendas en crecimiento con dominio propio y catálogo más amplio.",
+    monthlyClp: 19990,
     popular: true,
+    ctaLabel: "Elegir plan Pro",
     features: [
-      "Hasta 250 prendas activas",
-      "Hasta 5 usuarios con roles",
-      "Dominio propio (.cl / .com)",
-      "Todo lo incluido en Starter",
-      "Newsletter y campañas integradas",
+      "Hasta 500 productos activos",
+      "Hasta 5 usuarios con roles y permisos",
+      "Dominio propio (.cl o .com)",
+      "Importación y exportación masiva Excel",
+      "Newsletter, campañas y ofertas",
+      "Todo lo incluido en Emprende",
     ],
   },
   {
-    id: "boutique",
-    name: "Boutique",
-    tagline: "Operación sin límites para marcas consolidadas.",
-    monthlyClp: 69900,
+    id: "empresa",
+    name: "Empresa / B2B",
+    tagline: "Para distribuidoras y marcas con venta mayorista y crédito empresa.",
+    monthlyClp: 39990,
+    ctaLabel: "Elegir Empresa / B2B",
     features: [
-      "Catálogo ilimitado de prendas",
+      "Catálogo ilimitado de productos",
+      "Clientes empresa (RUT, giro, aprobación)",
+      "Precios mayoristas y límite de crédito",
+      "Pagos con transferencia y cheque B2B",
       "Equipo y roles ilimitados",
-      "Dominio propio (.cl / .com)",
-      "Exportación masiva de catálogo a Excel",
-      "Soporte prioritario directo",
+      "Soporte prioritario directo por WhatsApp",
     ],
   },
 ];
@@ -69,7 +76,7 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
           <div>
             <h2>Precios transparentes en pesos chilenos</h2>
             <p className="lead">
-              Todos los planes incluyen 14 días de prueba gratis y 0% comisión por tus ventas.
+              Planes pensados para competir en Chile: 14 días de prueba gratis y 0% comisión por venta.
             </p>
           </div>
 
@@ -116,7 +123,7 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
                 <div className="plan-price-wrap">
                   <div className="plan-price">
                     <strong className="fig">{formatClp(price)}</strong>
-                    <span>CLP / mes</span>
+                    <span>CLP / mes · IVA incl.</span>
                     {annual ? (
                       <s className="plan-price-old fig">{formatClp(plan.monthlyClp)}</s>
                     ) : null}
@@ -141,12 +148,17 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
                   href={ctaHref}
                   className={`btn ${plan.popular ? "btn--ink" : "btn--outline"} btn-full`}
                 >
-                  Comenzar 14 días gratis
+                  {plan.ctaLabel}
                 </a>
               </article>
             );
           })}
         </div>
+
+        <p className="pricing-footnote">
+          Valores finales en pesos chilenos (CLP), IVA incluido. Sin contratos de permanencia ni cobro extra por venta.
+          Las pasarelas externas (Flow o Mercado Pago) aplican solo su propia tarifa por transacción.
+        </p>
       </div>
     </section>
   );
