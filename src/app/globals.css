@@ -1148,6 +1148,7 @@
   align-items: stretch;
   max-width: 31rem;
   width: 100%;
+  margin-top: var(--space-lg);
   background: var(--color-cotton);
   border: 1.5px solid var(--color-ink);
   border-radius: var(--radius-stock);
@@ -1216,7 +1217,7 @@
 }
 
 .hero-ctas-secondary {
-  margin-top: calc(var(--space-xs) * -0.5);
+  margin-top: var(--space-md);
 }
 
 .preview-panel {
