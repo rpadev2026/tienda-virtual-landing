@@ -106,7 +106,7 @@ export function PricingSection({ appUrl }: { appUrl: string }) {
             const annualTotal = price * 12;
             const ctaHref = `${appUrl}/crear-tienda?plan=${plan.id}&billing=${
               annual ? "annual" : "monthly"
-            }`;
+            }${plan.id === "empresa" ? "&vertical=productos" : ""}`;
             return (
               <article
                 key={plan.id}
